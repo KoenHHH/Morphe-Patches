@@ -1,3 +1,15 @@
+## [1.7.0](https://github.com/KoenHHH/KH-Patches-for-Morphe/compare/v1.6.0...v1.7.0) (2027-01-02)
+
+### ✨ New Features
+
+* **Universal Copy:** AMOLED black theme and accent color patches ([0657e5d](https://github.com/KoenHHH/KH-Patches-for-Morphe/commit/0657e5d35e53f3a75be10ecf462161513bb20d66))
+
+### 🐛 Bug Fixes
+
+* **Universal Copy:** declare the android namespace in the settings screen ([699be7c](https://github.com/KoenHHH/KH-Patches-for-Morphe/commit/699be7c0b0d219a685fc560e59049405af6d3bba))
+* **Universal Copy:** outline the status card instead of filling it ([e857da8](https://github.com/KoenHHH/KH-Patches-for-Morphe/commit/e857da807f3d6f10f956265a5d3187fec45b1bfe))
+* **Universal Copy:** recolor the secondary color and blacken the bottom bar ([f86e7ce](https://github.com/KoenHHH/KH-Patches-for-Morphe/commit/f86e7ce519625e95982bd0562f9ff1dfd1a595c0))
+
 ## [1.7.0-dev.4](https://github.com/KoenHHH/KH-Patches-for-Morphe/compare/v1.7.0-dev.3...v1.7.0-dev.4) (2027-01-02)
 
 ### 🐛 Bug Fixes
