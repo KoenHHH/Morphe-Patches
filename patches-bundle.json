@@ -1,7 +1,7 @@
 {
-  "created_at": "2027-01-02T12:08:09",
-  "description": "## [1.7.0-dev.3](https://github.com/KoenHHH/KH-Patches-for-Morphe/compare/v1.7.0-dev.2...v1.7.0-dev.3) (2027-01-02)\n\n### 🐛 Bug Fixes\n\n* **Universal Copy:** recolor the secondary color and blacken the bottom bar ([f86e7ce](https://github.com/KoenHHH/KH-Patches-for-Morphe/commit/f86e7ce519625e95982bd0562f9ff1dfd1a595c0))",
-  "download_url": "https://github.com/KoenHHH/KH-Patches-for-Morphe/releases/download/v1.7.0-dev.3/patches-1.7.0-dev.3.mpp",
+  "created_at": "2027-01-02T12:22:16",
+  "description": "## [1.7.0-dev.4](https://github.com/KoenHHH/KH-Patches-for-Morphe/compare/v1.7.0-dev.3...v1.7.0-dev.4) (2027-01-02)\n\n### 🐛 Bug Fixes\n\n* **Universal Copy:** outline the status card instead of filling it ([e857da8](https://github.com/KoenHHH/KH-Patches-for-Morphe/commit/e857da807f3d6f10f956265a5d3187fec45b1bfe))",
+  "download_url": "https://github.com/KoenHHH/KH-Patches-for-Morphe/releases/download/v1.7.0-dev.4/patches-1.7.0-dev.4.mpp",
   "signature_download_url": "",
-  "version": "1.7.0-dev.3"
+  "version": "1.7.0-dev.4"
 }
