@@ -1,3 +1,9 @@
+## [1.7.0-dev.3](https://github.com/KoenHHH/KH-Patches-for-Morphe/compare/v1.7.0-dev.2...v1.7.0-dev.3) (2027-01-02)
+
+### 🐛 Bug Fixes
+
+* **Universal Copy:** recolor the secondary color and blacken the bottom bar ([f86e7ce](https://github.com/KoenHHH/KH-Patches-for-Morphe/commit/f86e7ce519625e95982bd0562f9ff1dfd1a595c0))
+
 ## [1.7.0-dev.2](https://github.com/KoenHHH/KH-Patches-for-Morphe/compare/v1.7.0-dev.1...v1.7.0-dev.2) (2027-01-02)
 
 ### 🐛 Bug Fixes
