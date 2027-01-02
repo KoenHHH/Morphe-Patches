@@ -1,3 +1,9 @@
+## [1.7.0-dev.4](https://github.com/KoenHHH/KH-Patches-for-Morphe/compare/v1.7.0-dev.3...v1.7.0-dev.4) (2027-01-02)
+
+### 🐛 Bug Fixes
+
+* **Universal Copy:** outline the status card instead of filling it ([e857da8](https://github.com/KoenHHH/KH-Patches-for-Morphe/commit/e857da807f3d6f10f956265a5d3187fec45b1bfe))
+
 ## [1.7.0-dev.3](https://github.com/KoenHHH/KH-Patches-for-Morphe/compare/v1.7.0-dev.2...v1.7.0-dev.3) (2027-01-02)
 
 ### 🐛 Bug Fixes
