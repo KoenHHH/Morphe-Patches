@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.6.0** (`main`) · **15 patches** across **8 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.7.0-dev.4** (`dev`) · **17 patches** across **9 apps** · back to [README](README.md)
 
 ---
 
@@ -77,6 +77,17 @@
 |---|---|
 | **AMOLED Black Theme** | Makes the dark theme pure black. |
 | **Accent Color** | Changes the accent color. Pick it in the patch options.<br><sub>Options: Accent color</sub> |
+
+---
+
+## Universal Copy (com.camel.corp.universalcopy)
+
+**Supported versions:** `8.0.2`
+
+| Patch | Details |
+|---|---|
+| **AMOLED Black Theme** | Makes the dark theme pure black, with a switch in the KH Patches section of the settings. |
+| **Accent Color** | Adds an accent color picker to the KH Patches section of the settings. |
 
 ---
 

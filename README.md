@@ -25,7 +25,7 @@ Click the button below, or manually add this repo url to Morphe Manager: https:/
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v1.6.0](https://github.com/KoenHHH/KH-Patches-for-Morphe/releases/tag/v1.6.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**15 patches** across **8 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.7.0-dev.4](https://github.com/KoenHHH/KH-Patches-for-Morphe/releases/tag/v1.7.0-dev.4)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**17 patches** across **9 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
@@ -36,7 +36,8 @@ Click the button below, or manually add this repo url to Morphe Manager: https:/
 | 5 | [**DAVx5**](PATCHES.md#davx5-atbitfiredavdroid) | 3 | `4.5.24.1-ose` | [`at.bitfire.davdroid`](https://play.google.com/store/apps/details?id=at.bitfire.davdroid) |
 | 6 | [**GPTMobile**](PATCHES.md#gptmobile-devchungjungsoogptmobile) | 2 | `0.10.0` | [`dev.chungjungsoo.gptmobile`](https://play.google.com/store/apps/details?id=dev.chungjungsoo.gptmobile) |
 | 7 | [**Key Mapper**](PATCHES.md#key-mapper-iogithubsds100keymapper) | 2 | `4.7.3-foss` | [`io.github.sds100.keymapper`](https://play.google.com/store/apps/details?id=io.github.sds100.keymapper) |
-| 8 | [**WiFiAnalyzer**](PATCHES.md#wifianalyzer-comvremwifianalyzer) | 2 | `3.3.1` | [`com.vrem.wifianalyzer`](https://play.google.com/store/apps/details?id=com.vrem.wifianalyzer) |
+| 8 | [**Universal Copy**](PATCHES.md#universal-copy-comcamelcorpuniversalcopy) | 2 | `8.0.2` | [`com.camel.corp.universalcopy`](https://play.google.com/store/apps/details?id=com.camel.corp.universalcopy) |
+| 9 | [**WiFiAnalyzer**](PATCHES.md#wifianalyzer-comvremwifianalyzer) | 2 | `3.3.1` | [`com.vrem.wifianalyzer`](https://play.google.com/store/apps/details?id=com.vrem.wifianalyzer) |
 <!-- PATCHES_END -->
 
 ### 🛠️ Building locally

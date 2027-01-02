@@ -1,6 +1,7 @@
 package app.template.extension;
 
 import android.app.Activity;
+import android.content.res.Configuration;
 import android.content.res.loader.ResourcesLoader;
 import android.content.res.loader.ResourcesProvider;
 import android.graphics.Color;
@@ -39,11 +40,19 @@ final class Accent {
     private static TreeMap<Integer, Integer> wanted(Activity a) {
         TreeMap<Integer, Integer> colors = new TreeMap<>();
         if (Morphe.amoled(a) || AmazeSkin.on(a)) {
-            for (String name : Morphe.names(a, "morphe_amoled_colors")) put(a, colors, name, Color.BLACK);
+            for (String entry : Morphe.names(a, "morphe_amoled_colors")) {
+                // "name" means black, "name=ff0d0d0d" gives another shade.
+                String[] parts = entry.split("=");
+                put(a, colors, parts[0], parts.length > 1 ? (int) Long.parseLong(parts[1], 16) : Color.BLACK);
+            }
         }
         String[] accents = Morphe.names(a, "morphe_accent");
         if (accents.length == 0 || !Morphe.prefs(a).contains("accent")) return colors;
         int color = Morphe.prefs(a).getInt("accent", 0);
+        if (accents[0].equals("uc")) {
+            universalCopy(a, colors, color);
+            return colors;
+        }
         if (accents[0].equals("md3")) {
             material3(a, colors, color);
             return colors;
@@ -71,6 +80,31 @@ final class Accent {
                 put(a, colors, name + "on" + upper + "Container", onContainer);
             }
         }
+    }
+
+    /** Universal Copy uses the same color names in light and dark mode. */
+    private static void universalCopy(Activity a, TreeMap<Integer, Integer> colors, int color) {
+        boolean night = (a.getResources().getConfiguration().uiMode
+                & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
+        // Darken bright colors in light mode, so they stay readable on white.
+        int primary = !night && Color.luminance(color) > 0.35f ? mix(color, Color.BLACK, 0.35f) : color;
+        int container = night ? mix(color, Color.BLACK, 0.55f) : primary;
+        int onContainer = night ? mix(color, Color.WHITE, 0.75f) : textOn(primary);
+
+        for (String name : new String[]{"uc_primary", "uc_secondary", "uc_halo_tail", "colorPrimary",
+                "colorPrimaryDark"}) {
+            put(a, colors, name, primary);
+        }
+        put(a, colors, "uc_on_primary", textOn(primary));
+        put(a, colors, "uc_primary_container", container);
+        put(a, colors, "uc_on_primary_container", onContainer);
+        // The secondary color is the purple behind icons, tabs and buttons.
+        put(a, colors, "uc_secondary_container", mix(color, night ? Color.BLACK : Color.WHITE, night ? 0.6f : 0.75f));
+        put(a, colors, "uc_on_secondary_container", mix(color, night ? Color.WHITE : Color.BLACK, 0.6f));
+        put(a, colors, "uc_on_secondary", textOn(primary));
+        put(a, colors, "uc_inverse_primary", mix(color, night ? Color.BLACK : Color.WHITE, 0.4f));
+        put(a, colors, "uc_zone_selected_fill", (primary & 0xffffff) | 0x3d000000);
+        put(a, colors, "uc_zone_preview_stroke", (primary & 0xffffff) | 0x66000000);
     }
 
     private static int textOn(int color) {
