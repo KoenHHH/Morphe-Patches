@@ -1,7 +1,7 @@
 {
-  "created_at": "2027-01-02T07:23:06",
-  "description": "## [1.7.0-dev.2](https://github.com/KoenHHH/KH-Patches-for-Morphe/compare/v1.7.0-dev.1...v1.7.0-dev.2) (2027-01-02)\n\n### 🐛 Bug Fixes\n\n* **Universal Copy:** declare the android namespace in the settings screen ([699be7c](https://github.com/KoenHHH/KH-Patches-for-Morphe/commit/699be7c0b0d219a685fc560e59049405af6d3bba))",
-  "download_url": "https://github.com/KoenHHH/KH-Patches-for-Morphe/releases/download/v1.7.0-dev.2/patches-1.7.0-dev.2.mpp",
+  "created_at": "2027-01-02T12:08:09",
+  "description": "## [1.7.0-dev.3](https://github.com/KoenHHH/KH-Patches-for-Morphe/compare/v1.7.0-dev.2...v1.7.0-dev.3) (2027-01-02)\n\n### 🐛 Bug Fixes\n\n* **Universal Copy:** recolor the secondary color and blacken the bottom bar ([f86e7ce](https://github.com/KoenHHH/KH-Patches-for-Morphe/commit/f86e7ce519625e95982bd0562f9ff1dfd1a595c0))",
+  "download_url": "https://github.com/KoenHHH/KH-Patches-for-Morphe/releases/download/v1.7.0-dev.3/patches-1.7.0-dev.3.mpp",
   "signature_download_url": "",
-  "version": "1.7.0-dev.2"
+  "version": "1.7.0-dev.3"
 }
