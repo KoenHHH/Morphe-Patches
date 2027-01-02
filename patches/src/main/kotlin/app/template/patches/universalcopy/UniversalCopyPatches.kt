@@ -9,6 +9,11 @@ import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.patch.resourcePatch
 import app.template.patches.shared.addPanelLayout
 import app.template.patches.shared.child
+import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.Instruction
+import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
+import com.android.tools.smali.dexlib2.iface.reference.MethodReference
+import org.w3c.dom.Element
 
 private fun compatibility(type: ApkFileType) = Compatibility(
     name = "Universal Copy",
@@ -59,6 +64,40 @@ private val menuPatch = resourcePatch {
     }
 }
 
+private object StatusCardFingerprint : Fingerprint(
+    definingClass = "Ljk0;",
+    custom = { method, _ ->
+        method.implementation?.instructions?.any { it.calls("MaterialCardView;", "setCardBackgroundColor") } == true
+    }
+)
+
+private fun Instruction.calls(classSuffix: String, name: String): Boolean {
+    val method = (this as? ReferenceInstruction)?.reference as? MethodReference ?: return false
+    return method.definingClass.endsWith(classSuffix) && method.name == name
+}
+
+// Gives the big status card on the home screen an outline instead of a fill.
+private val statusCardPatch = bytecodePatch {
+    execute {
+        val method = StatusCardFingerprint.method
+        val instructions = method.implementation!!.instructions.toList()
+
+        val index = instructions.indexOfFirst { it.calls("MaterialCardView;", "setCardBackgroundColor") }
+        val call = instructions[index] as FiveRegisterInstruction
+        // The status color is the one the icon gets tinted with right after.
+        val statusColor = instructions.drop(index).first { it.calls("ColorStateList;", "valueOf") }
+        val color = (statusColor as FiveRegisterInstruction).registerC
+
+        method.addInstructions(
+            index + 1,
+            "invoke-virtual { v${call.registerC}, v$color }, " +
+                "Lcom/google/android/material/card/MaterialCardView;->setStrokeColor(I)V"
+        )
+        // Transparent fill. The register is reused by the next instruction.
+        method.addInstructions(index, "const/4 v${call.registerD}, 0x0")
+    }
+}
+
 @Suppress("unused")
 val universalCopyAmoledPatch = resourcePatch(
     name = "AMOLED Black Theme",
@@ -66,9 +105,13 @@ val universalCopyAmoledPatch = resourcePatch(
     default = true
 ) {
     compatibleWith(COMPATIBILITY_XAPK, COMPATIBILITY_APKM)
-    dependsOn(menuPatch)
+    dependsOn(menuPatch, statusCardPatch)
 
     execute {
+        document("res/layout/home_fragment.xml").use { document ->
+            val cards = document.getElementsByTagName("com.google.android.material.card.MaterialCardView")
+            (cards.item(0) as Element).setAttribute("app:strokeWidth", "2dp")
+        }
         document("res/values/strings.xml").use { document ->
             document.documentElement.child("string", "name" to "morphe_amoled_colors").textContent =
                 "uc_background,uc_surface,uc_surface_dim,uc_surface_container_lowest,uc_surface_container," +
