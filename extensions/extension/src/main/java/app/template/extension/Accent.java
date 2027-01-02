@@ -98,6 +98,10 @@ final class Accent {
         put(a, colors, "uc_on_primary", textOn(primary));
         put(a, colors, "uc_primary_container", container);
         put(a, colors, "uc_on_primary_container", onContainer);
+        // The secondary color is the purple behind icons, tabs and buttons.
+        put(a, colors, "uc_secondary_container", mix(color, night ? Color.BLACK : Color.WHITE, night ? 0.6f : 0.75f));
+        put(a, colors, "uc_on_secondary_container", mix(color, night ? Color.WHITE : Color.BLACK, 0.6f));
+        put(a, colors, "uc_on_secondary", textOn(primary));
         put(a, colors, "uc_inverse_primary", mix(color, night ? Color.BLACK : Color.WHITE, 0.4f));
         put(a, colors, "uc_zone_selected_fill", (primary & 0xffffff) | 0x3d000000);
         put(a, colors, "uc_zone_preview_stroke", (primary & 0xffffff) | 0x66000000);

@@ -79,6 +79,8 @@ val universalCopyAmoledPatch = resourcePatch(
             // No window background here: it would cover the transparent copy overlay.
             val theme = document.documentElement.child("style", "name" to "MorpheAmoled", "parent" to "")
             theme.child("item", "name" to "android:colorBackground").textContent = "#ff000000"
+            // Otherwise raised bars, such as the bottom bar, get tinted with the accent color.
+            theme.child("item", "name" to "elevationOverlayEnabled").textContent = "false"
         }
     }
 }
